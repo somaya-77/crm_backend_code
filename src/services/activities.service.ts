@@ -1,8 +1,9 @@
 import { prisma } from "../lib/prisma";
 import { customerScope } from "../lib/crm";
-import { HttpError } from "../lib/http";
+// import { HttpError } from "../lib/http";
 import type { AuthUser } from "../middleware/auth";
 import type { activityCustomer, ActivityInput, activityInput, ActivityQuery } from "../utility/schema";
+import { HttpError } from "../utility/types";
 
 
 

@@ -1,8 +1,8 @@
 import { prisma } from "../lib/prisma";
 import { withStaleInfo } from "../lib/deals";
-import { monthKey } from "../utility/constance";
+import { COUNTED_INVOICE_STATUSES, monthKey } from "../utility/constance";
 import type { AuthUser } from "../middleware/auth";
-import { COUNTED_INVOICE_STATUSES, customerScope, dealScope, taskScope, visibleOwnerIds } from "../lib/crm";
+import { customerScope, dealScope, taskScope, visibleOwnerIds } from "../lib/crm";
 
 
 export async function getDashboardData(user: AuthUser) {

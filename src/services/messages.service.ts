@@ -1,10 +1,10 @@
 import { prisma } from "../lib/prisma";
-import { HttpError } from "../lib/http";
+// import { HttpError } from "../lib/http";
 import { customerScope } from "../lib/crm";
 import { sendSms, sendWhatsApp } from "../lib/messaging";
 import { decryptSecret } from "../lib/secrets";
 import type { AuthUser } from "../middleware/auth";
-import { ChannelSettings, ProviderResult, SendMessageInput } from "../utility/types";
+import { ChannelSettings, HttpError, ProviderResult, SendMessageInput } from "../utility/types";
 
 
 

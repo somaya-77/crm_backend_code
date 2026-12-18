@@ -1,10 +1,11 @@
 import { prisma } from "../lib/prisma";
 import { Prisma } from "@prisma/client";
-import { HttpError } from "../lib/http";
+// import { HttpError } from "../lib/http";
 import type { AuthUser } from "../middleware/auth";
 import { TASK_INCLUDE } from "../utility/constance";
 import { assertAssignable, customerScope, taskScope } from "../lib/crm";
 import { TaskCreateInput, TaskPatchInput, TaskQuery } from "../utility/schema";
+import { HttpError } from "../utility/types";
 
 /** Who may modify: agents only their own tasks; managers/admins any task they can see. 404 otherwise. */
 async function loadEditable(user: AuthUser, id: string) {

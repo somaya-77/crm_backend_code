@@ -1,6 +1,6 @@
 import { prisma } from "../lib/prisma";
-import { HttpError } from "../lib/http";
-import { TemplateInput } from "../utility/types";
+// import { HttpError } from "../lib/http";
+import { HttpError, TemplateInput } from "../utility/types";
 import { MAX_TEMPLATES } from "../utility/constance";
 
 export function listTemplates(tenantId: string) {

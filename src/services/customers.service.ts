@@ -1,7 +1,7 @@
 
 import { Prisma } from "@prisma/client";
 import { prisma } from "../lib/prisma";
-import { HttpError } from "../lib/http";
+// import { HttpError } from "../lib/http";
 import {
   assertAssignable,
   assertLimit,
@@ -19,6 +19,7 @@ import { renderTemplate } from "../lib/templates";
 import { CustomerInput, importRow, ListQuery, Scope } from "../utility/schema";
 import { EXPORT_MAX_ROWS } from "../utility/constance";
 import z from "zod";
+import { HttpError } from "../utility/types";
 
 // Service layer: business rules + database access. No Express objects (req/res) in this file.
 

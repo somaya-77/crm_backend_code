@@ -1,7 +1,9 @@
 import { prisma } from "../lib/prisma";
-import { HttpError } from "../lib/http";
-import { createTenantWithAdmin, newWebhookSecret } from "../lib/tenants";
+// import { HttpError } from "../lib/http";
+import { createTenantWithAdmin } from "../lib/tenants";
+import { newWebhookSecret } from "../utility/constance";
 import { PlanInput, TenantCreateInput, TenantPatchInput } from "../utility/schema";
+import { HttpError } from "../utility/types";
 
 
 /** Never send provider API keys or the webhook secret to the browser, not even to the super admin. */

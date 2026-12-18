@@ -1,7 +1,8 @@
 import { prisma } from "../lib/prisma";
-import { HttpError } from "../lib/http";
+// import { HttpError } from "../lib/http";
 import { visibleOwnerIds } from "../lib/crm";
 import type { AuthUser } from "../middleware/auth";
+import { HttpError } from "../utility/types";
 
 // Rules (see lib/commission.ts): only PAID invoices earn commission, the seller and the rate are snapshotted
 // when the invoice becomes paid, and the month is the month it was PAID in.

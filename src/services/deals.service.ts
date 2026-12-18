@@ -1,6 +1,6 @@
 import { Prisma } from "@prisma/client";
 import { prisma } from "../lib/prisma";
-import { HttpError } from "../lib/http";
+// import { HttpError } from "../lib/http";
 import { assertAssignable, dealScope, visibleOwnerIds } from "../lib/crm";
 import { withStaleInfo } from "../lib/deals";
 import { createDraftInvoiceForWonDeal } from "../lib/invoicing";
@@ -8,6 +8,7 @@ import { createStaleDealTasks } from "../lib/jobs";
 import type { AuthUser } from "../middleware/auth";
 import { MAX_DEALS, STAGE_SELECT } from "../utility/constance";
 import type { DealCreateInput, DealListFilter, DealPatchInput } from "../utility/schema";
+import { HttpError } from "../utility/types";
 
 
 /**

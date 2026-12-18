@@ -1,13 +1,14 @@
 import { prisma } from "../lib/prisma";
 import { Prisma } from "@prisma/client";
-import { HttpError } from "../lib/http";
+// import { HttpError } from "../lib/http";
 import { encryptSecret } from "../lib/secrets";
 import { assertSafeUrl } from "../lib/messaging";
-import { newWebhookSecret } from "../lib/tenants";
+// import { newWebhookSecret } from "../lib/tenants";
 import type { AuthUser } from "../middleware/auth";
 import { audit, isUniqueViolation } from "../lib/crm";
 import { reclassifyTenantCustomers } from "../lib/reclassify";
-import { AuditLogQuery, ChannelCfg, CustomFieldInput, StageCreateInput, StagePatchInput, TenantUpdateInput } from "../utility/types";
+import { AuditLogQuery, ChannelCfg, CustomFieldInput, HttpError, StageCreateInput, StagePatchInput, TenantUpdateInput } from "../utility/types";
+import { newWebhookSecret } from "../utility/constance";
 
 
 // ===================== Company settings =====================

@@ -1,10 +1,10 @@
 import { prisma } from "../lib/prisma";
-import { HttpError } from "../lib/http";
+// import { HttpError } from "../lib/http";
 import { hashPassword } from "../utility/schema";
 import type { AuthUser } from "../middleware/auth";
 import { basicUser, publicUser } from "../utility/constance";
 import { assertLimit, audit, isUniqueViolation } from "../lib/crm";
-import { UserCreateInput, UserPatchInput } from "../utility/types";
+import { HttpError, UserCreateInput, UserPatchInput } from "../utility/types";
 
 
 /** A manager must be an ACTIVE MANAGER of the same company, and never the user himself. */
