@@ -73,3 +73,6 @@ app.use("/api/v1", api);
 
 app.use((_req, res) => res.status(404).json({ error: "Not found" }));
 app.use(errorHandler);
+
+
+export default app;
