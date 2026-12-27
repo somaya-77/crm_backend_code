@@ -18,5 +18,9 @@ const sendLimiter = rateLimit({
 });
 
 r.post("/send", sendLimiter, asyncHandler(c.send));
+r.get("/threads", asyncHandler(c.threads));
+r.get("/templates", asyncHandler(c.templates));
+r.get("/customer/:customerId", asyncHandler(c.byCustomer));
+r.post("/send", sendLimiter, asyncHandler(c.send));
 
 export default r;

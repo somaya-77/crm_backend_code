@@ -20,6 +20,9 @@ import templates from "./routes/templates";
 import tenant from "./routes/tenant";
 import users from "./routes/users";
 import webhooks from "./routes/webhooks";
+import profile from "./routes/profile";
+import notifications from "./routes/notifications";
+
 
 export const app = express();
 
@@ -57,6 +60,8 @@ const api = express.Router();
 api.use("/auth", authLimiter, auth);
 api.use("/webhooks", webhookLimiter, webhooks);
 api.use(apiLimiter);
+api.use("/profile", profile);
+api.use("/notifications", notifications);
 api.use("/admin", admin);
 api.use("/tenant", tenant);
 api.use("/users", users);

@@ -37,6 +37,10 @@ export const loginInput = z.object({
 });
 
 // ---------- Change password Validations ----------
+export const updateProfileBody = z.object({
+  name: z.string().trim().min(2).max(100),
+});
+
 export const changePasswordBody = z.object({
     currentPassword: z.string().min(1).max(72),
     newPassword: passwordSchema,
@@ -184,54 +188,54 @@ export const tenantPatchInput = z.object({
 
 
 const channelInput = z.object({
-  apiUrl: z.string().trim().max(500), // "" removes the integration
-  apiKey: z.string().trim().max(500).optional() // omitted = keep the stored key
+    apiUrl: z.string().trim().max(500), // "" removes the integration
+    apiKey: z.string().trim().max(500).optional() // omitted = keep the stored key
 });
 
 export const updateBody = z.object({
-  name: z.string().trim().min(2).max(100).optional(),
-  logoUrl: z.string().trim().max(500).refine((u) => u === "" || /^https:\/\//i.test(u), "Logo URL must start with https://").optional(),
-  vipThreshold: z.number().nonnegative().max(MAX_MONEY).optional(),
-  normalThreshold: z.number().nonnegative().max(MAX_MONEY).optional(),
-  staleDealDays: z.number().int().min(1).max(365).optional(),
-  autoFollowUps: z.boolean().optional(),
-  autoInvoiceOnWin: z.boolean().optional(),
-  defaultCountryCode: z.string().regex(/^\d{1,3}$/, "Calling code digits only, e.g. 20 or 966").optional(),
-  sms: channelInput.optional(),
-  whatsapp: channelInput.optional(),
-  defaultAssigneeId: z.string().nullable().optional()
+    name: z.string().trim().min(2).max(100).optional(),
+    logoUrl: z.string().trim().max(500).refine((u) => u === "" || /^https:\/\//i.test(u), "Logo URL must start with https://").optional(),
+    vipThreshold: z.number().nonnegative().max(MAX_MONEY).optional(),
+    normalThreshold: z.number().nonnegative().max(MAX_MONEY).optional(),
+    staleDealDays: z.number().int().min(1).max(365).optional(),
+    autoFollowUps: z.boolean().optional(),
+    autoInvoiceOnWin: z.boolean().optional(),
+    defaultCountryCode: z.string().regex(/^\d{1,3}$/, "Calling code digits only, e.g. 20 or 966").optional(),
+    sms: channelInput.optional(),
+    whatsapp: channelInput.optional(),
+    defaultAssigneeId: z.string().nullable().optional()
 });
 
 export const auditQuery = z.object({
-  action: z.string().max(60).optional(), // prefix, e.g. "customer." or "customer.export"
-  page: z.coerce.number().int().min(1).default(1),
-  pageSize: z.coerce.number().int().min(1).max(100).default(50)
+    action: z.string().max(60).optional(), // prefix, e.g. "customer." or "customer.export"
+    page: z.coerce.number().int().min(1).default(1),
+    pageSize: z.coerce.number().int().min(1).max(100).default(50)
 });
 
 export const customFieldBody = z.object({
-  key: z.string().regex(/^[a-zA-Z][a-zA-Z0-9_]{0,39}$/, "Key must start with a letter (letters, digits, _ only)"),
-  label: z.string().trim().min(1).max(100),
-  type: z.enum(["text", "number", "date"]).default("text")
+    key: z.string().regex(/^[a-zA-Z][a-zA-Z0-9_]{0,39}$/, "Key must start with a letter (letters, digits, _ only)"),
+    label: z.string().trim().min(1).max(100),
+    type: z.enum(["text", "number", "date"]).default("text")
 });
 
 const color = z.string().regex(/^#[0-9a-fA-F]{6}$/, "Color must look like #1a2b3c");
 
 export const stageCreateBody = z.object({
-  name: z.string().trim().min(1).max(60),
-  nameAr: z.string().trim().max(60).optional(),
-  color: color.default("#64748b"),
-  staleAfterDays: z.number().int().min(1).max(365).nullable().optional(), // null/absent = company default
-  isWon: z.boolean().default(false),
-  isLost: z.boolean().default(false)
+    name: z.string().trim().min(1).max(60),
+    nameAr: z.string().trim().max(60).optional(),
+    color: color.default("#64748b"),
+    staleAfterDays: z.number().int().min(1).max(365).nullable().optional(), // null/absent = company default
+    isWon: z.boolean().default(false),
+    isLost: z.boolean().default(false)
 });
 
 export const stagePatchBody = z.object({
-  name: z.string().trim().min(1).max(60).optional(),
-  nameAr: z.string().trim().max(60).nullable().optional(),
-  color: color.optional(),
-  staleAfterDays: z.number().int().min(1).max(365).nullable().optional(),
-  isWon: z.boolean().optional(),
-  isLost: z.boolean().optional()
+    name: z.string().trim().min(1).max(60).optional(),
+    nameAr: z.string().trim().max(60).nullable().optional(),
+    color: color.optional(),
+    staleAfterDays: z.number().int().min(1).max(365).nullable().optional(),
+    isWon: z.boolean().optional(),
+    isLost: z.boolean().optional()
 }); // ordering goes through /stages/reorder
 
 export const reorderBody = z.object({ ids: z.array(z.string()).min(1).max(50) });
@@ -316,3 +320,10 @@ export const patchUserBody = z.object({
     // when deactivating: move the user's customers, OPEN deals and open tasks to this user
     transferTo: z.string().optional()
 });
+
+
+
+
+
+
+

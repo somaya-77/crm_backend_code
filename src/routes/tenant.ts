@@ -28,4 +28,6 @@ r.post("/stages/reorder", requireRole(...ADMIN_ROLES), asyncHandler(c.reorderSta
 r.patch("/stages/:id", requireRole(...ADMIN_ROLES), asyncHandler(c.updateStage));
 r.delete("/stages/:id", requireRole(...ADMIN_ROLES), asyncHandler(c.deleteStage));
 
+
+r.use(authenticate, tenantGuard, requireRole("COMPANY_ADMIN"));
 export default r;

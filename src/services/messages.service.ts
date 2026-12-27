@@ -72,3 +72,88 @@ export async function sendMessage(user: AuthUser, body: SendMessageInput) {
   ]);
   return { ok: result.ok, message: updated };
 }
+
+
+export async function listThreads(user: AuthUser, search?: string) {
+  const scope = await customerScope(user);
+  const q = search?.trim();
+
+  const customers = await prisma.customer.findMany({
+    where: {
+      ...scope,
+      ...(q
+        ? {
+            OR: [
+              { fullName: { contains: q, mode: "insensitive" } },
+              { phone: { contains: q, mode: "insensitive" } },
+            ],
+          }
+        : {}),
+    },
+    select: {
+      id: true,
+      fullName: true,
+      phone: true,
+      messages: {
+        orderBy: { createdAt: "desc" },
+        take: 1,
+        select: { id: true, body: true, channel: true, status: true, createdAt: true },
+      },
+    },
+    orderBy: { updatedAt: "desc" },
+    take: 100,
+  });
+
+  return customers
+    .map((c) => {
+      const last = c.messages[0];
+      return {
+        customerId: c.id,
+        customerName: c.fullName,
+        phone: c.phone,
+        lastMessage: last?.body ?? null,
+        lastChannel: last?.channel ?? null,
+        lastStatus: last?.status ?? null,
+        lastAt: last?.createdAt ?? null,
+      };
+    })
+    .sort((a, b) => {
+      if (!a.lastAt && !b.lastAt) return 0;
+      if (!a.lastAt) return 1;
+      if (!b.lastAt) return -1;
+      return new Date(b.lastAt).getTime() - new Date(a.lastAt).getTime();
+    });
+}
+
+export async function listCustomerMessages(user: AuthUser, customerId: string) {
+  const scope = await customerScope(user);
+  const customer = await prisma.customer.findFirst({
+    where: { ...scope, id: customerId },
+    select: { id: true, fullName: true, phone: true },
+  });
+  if (!customer) throw new HttpError(404, "Customer not found");
+
+  const messages = await prisma.message.findMany({
+    where: { tenantId: user.tenantId!, customerId: customer.id },
+    orderBy: { createdAt: "asc" },
+    select: {
+      id: true,
+      channel: true,
+      status: true,
+      body: true,
+      error: true,
+      sentAt: true,
+      createdAt: true,
+    },
+  });
+
+  return { customer, messages };
+}
+
+export async function listTemplates(user: AuthUser) {
+  return prisma.messageTemplate.findMany({
+    where: { tenantId: user.tenantId! },
+    orderBy: { createdAt: "desc" },
+    select: { id: true, name: true, body: true },
+  });
+}
